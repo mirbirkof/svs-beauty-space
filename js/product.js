@@ -5,7 +5,7 @@
   'use strict';
 
   var currentUser = JSON.parse(localStorage.getItem('svs_user') || 'null');
-  var isMaster = currentUser && currentUser.role === 'master';
+  var isMaster = false; // оптової ціни на сайті немає: закупку прибрано 23.12
   var cart = JSON.parse(localStorage.getItem('svs_cart') || '[]');
   var activeVolIdx = 0;
 
