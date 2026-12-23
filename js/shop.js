@@ -57,7 +57,7 @@
     var vi = (volIdx !== undefined) ? volIdx : 0;
     var vol = p.volumes[vi];
     if (!vol) return 0;
-    return isMaster ? vol.wholesale : vol.price;
+    return isMaster ? (vol.wholesale ?? vol.price) : vol.price;
   }
 
   function getCartItem(productId) {
@@ -232,7 +232,7 @@
       var inCart = getCartItem(p.id);
       var volIdx = inCart ? (inCart.volIdx || 0) : 0;
       var vol = p.volumes[volIdx];
-      var price = isMaster ? vol.wholesale : vol.price;
+      var price = isMaster ? (vol.wholesale ?? vol.price) : vol.price;
       var qty = inCart ? inCart.qty : 1;
       var displayPrice = inCart ? price * qty : price;
 
@@ -301,7 +301,7 @@
         if (!p) return;
         if (item) { item.volIdx = vi; saveCart(); }
         var vol = p.volumes[vi];
-        var newPrice = isMaster ? vol.wholesale : vol.price;
+        var newPrice = isMaster ? (vol.wholesale ?? vol.price) : vol.price;
         var qty = item ? item.qty : 1;
         var priceEl = document.getElementById('price-' + pid);
         if (priceEl) priceEl.textContent = (newPrice * qty) + ' ₴';
@@ -381,7 +381,7 @@
       var p = SHOP_PRODUCTS.find(function (pr) { return pr.id === productId; });
       if (p) {
         var vol = p.volumes[item.volIdx || 0];
-        var price = isMaster ? vol.wholesale : vol.price;
+        var price = isMaster ? (vol.wholesale ?? vol.price) : vol.price;
         var priceEl = document.getElementById('price-' + productId);
         if (priceEl) priceEl.textContent = (price * item.qty) + ' ₴';
       }
@@ -413,7 +413,7 @@
       if (!p) return;
       var vi = item.volIdx || 0;
       var vol = p.volumes[vi] || p.volumes[0];
-      var price = isMaster ? vol.wholesale : vol.price;
+      var price = isMaster ? (vol.wholesale ?? vol.price) : vol.price;
       var subtotal = price * item.qty;
       total += subtotal;
       count += item.qty;
