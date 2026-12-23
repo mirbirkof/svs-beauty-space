@@ -137,7 +137,7 @@
   }
 
   function getPrice(vol) {
-    return isMaster ? vol.wholesale : vol.price;
+    return isMaster ? (vol.wholesale ?? vol.price) : vol.price;
   }
 
   // ── Render product ──
@@ -386,7 +386,7 @@
       if (!p) return;
       var vi = item.volIdx || 0;
       var vol = p.volumes[vi] || p.volumes[0];
-      var price = isMaster ? vol.wholesale : vol.price;
+      var price = isMaster ? (vol.wholesale ?? vol.price) : vol.price;
       var subtotal = price * item.qty;
       total += subtotal; count += item.qty;
       var bname = brandName(p.brand);
