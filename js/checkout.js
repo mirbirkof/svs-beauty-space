@@ -38,7 +38,7 @@ function loadSession() {
     const t = localStorage.getItem(STORAGE_TOKEN);
     if (u && t) {
       currentUser = JSON.parse(u);
-      isMaster = currentUser.role === 'master' && currentUser.approved === true;
+      isMaster = false; // оптової ціни на сайті немає
     }
   } catch { /* ignore */ }
 }
