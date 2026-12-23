@@ -101,7 +101,7 @@
           (isMaster && !u.approved ?
             '<div class="auth-info-box">Ваш акаунт майстра на перевірці. Оптові ціни будуть доступні після підтвердження.</div>' : '') +
           (isMaster && u.approved ?
-            '<div class="auth-info-box auth-info-box--success">Оптові ціни активні. Ви бачите спеціальні ціни для майстрів.</div>' : '') +
+            '<div class="auth-info-box auth-info-box--success">Акаунт майстра підтверджено. Ціни для майстрів уточнюйте в салоні.</div>' : '') +
           '<div class="auth-actions">' +
             '<a href="shop.html" class="btn btn--filled auth-btn">До каталогу</a>' +
             '<button class="btn btn--ghost auth-btn" id="logoutBtn">Вийти</button>' +
